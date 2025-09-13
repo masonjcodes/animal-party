@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Party - Fun Animations!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: rainbow 3s ease-in-out infinite;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+        }
+
+        @keyframes rainbow {
+            0%, 100% { color: #ff6b6b; }
+            25% { color: #4ecdc4; }
+            50% { color: #45b7d1; }
+            75% { color: #f9ca24; }
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                padding: 10px;
+                gap: 10px;
+                margin-bottom: 15px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .control-group {
+                gap: 8px;
+            }
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 768px) {
+            label {
+                font-size: 1em;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .button-group {
+                gap: 5px;
+                max-height: 120px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                background: rgba(255, 255, 255, 0.1);
+            }
+        }
+        
+        .button-group::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .button-group::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .button-group::-webkit-scrollbar-thumb {
+            background: rgba(103, 126, 234, 0.5);
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            button {
+                padding: 6px 10px;
+                font-size: 0.9em;
+            }
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        button.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transform: scale(1.1);
+        }
+
+        .playground {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: crosshair;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .playground {
+                height: 350px;
+                width: calc(100vw - 10px);
+                max-width: none;
+            }
+        }
+        
+        .playground:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .animal {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            user-select: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+        }
+        
+        @media (max-width: 768px) {
+            .animal {
+                width: 50px;
+                height: 50px;
+                font-size: 2em;
+            }
+        }
+        
+        .animal i {
+            pointer-events: none;
+        }
+
+        .animal:not(.dvd):hover {
+            transform: scale(1.2);
+        }
+
+        /* Animation Styles */
+        .spin {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bounce {
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+
+        .zoom {
+            animation: zoom 1.5s ease-in-out infinite;
+        }
+
+        @keyframes zoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(10px) translateX(-10px); }
+            75% { transform: translateY(-10px) translateX(5px); }
+        }
+
+        .disco {
+            animation: disco 0.5s ease-in-out infinite, spin 3s linear infinite;
+        }
+
+        @keyframes disco {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+        }
+
+        .orbit {
+            animation: orbit 4s linear infinite;
+        }
+
+        @keyframes orbit {
+            from {
+                transform: rotate(0deg) translateX(100px) rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg) translateX(100px) rotate(-360deg);
+            }
+        }
+
+        .wobble {
+            animation: wobble 1s ease-in-out infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .dvd {
+            animation: none !important;
+        }
+
+        #clearBtn {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+        }
+
+        .animal-count {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 Animal Party! 🎉</h1>
+    <p style="color: white; font-size: 1em; margin-bottom: 10px; text-align: center; padding: 0 10px;">
+        Tap to add animals! Tap animals to remove.
+    </p>
+    
+    <div class="controls">
+        <div class="control-group">
+            <label>Pick Your Animal:</label>
+            <div class="button-group">
+                <button class="animal-btn active" data-animal="dog">🐕 Dog</button>
+                <button class="animal-btn" data-animal="cat">🐈 Cat</button>
+                <button class="animal-btn" data-animal="crow">🐦 Crow</button>
+                <button class="animal-btn" data-animal="horse">🐴 Horse</button>
+                <button class="animal-btn" data-animal="fish">🐟 Fish</button>
+                <button class="animal-btn" data-animal="dragon">🐉 Dragon</button>
+                <button class="animal-btn" data-animal="dove">🕊️ Dove</button>
+                <button class="animal-btn" data-animal="frog">🐸 Frog</button>
+                <button class="animal-btn" data-animal="hippo">🦛 Hippo</button>
+                <button class="animal-btn" data-animal="otter">🦦 Otter</button>
+                <button class="animal-btn" data-animal="shrimp">🦐 Shrimp</button>
+                <button class="animal-btn" data-animal="spider">🕷️ Spider</button>
+                <button class="animal-btn" data-animal="llama">🦙 Llama</button>
+                <button class="animal-btn" data-animal="kiwi">🐦‍⬛ Kiwi</button>
+                <button class="animal-btn" data-animal="cow">🐄 Cow</button>
+                <button class="animal-btn" data-animal="worm">🪱 Worm</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>Choose Animation:</label>
+            <div class="button-group">
+                <button class="anim-btn active" data-anim="spin">🌀 Spin</button>
+                <button class="anim-btn" data-anim="bounce">⬆️ Bounce</button>
+                <button class="anim-btn" data-anim="zoom">🔍 Zoom</button>
+                <button class="anim-btn" data-anim="shake">🫨 Shake</button>
+                <button class="anim-btn" data-anim="float">☁️ Float</button>
+                <button class="anim-btn" data-anim="disco">🕺 Disco</button>
+                <button class="anim-btn" data-anim="orbit">🪐 Orbit</button>
+                <button class="anim-btn" data-anim="wobble">🙃 Wobble</button>
+                <button class="anim-btn" data-anim="dvd">📀 DVD Bounce</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <button id="clearBtn">🧹 Clear All</button>
+            <button id="chaosBtn">🎊 Chaos Mode</button>
+        </div>
+    </div>
+    
+    <div class="playground" id="playground">
+        <div class="animal-count">Animals: <span id="count">0</span></div>
+    </div>
+
+    <script>
+        // Font Awesome icon classes with colors
+        const animalIcons = {
+            dog: { class: 'fa-solid fa-dog', color: '#8B4513' },
+            cat: { class: 'fa-solid fa-cat', color: '#FF6347' },
+            crow: { class: 'fa-solid fa-crow', color: '#2C3E50' },
+            horse: { class: 'fa-solid fa-horse', color: '#654321' },
+            fish: { class: 'fa-solid fa-fish', color: '#4682B4' },
+            dragon: { class: 'fa-solid fa-dragon', color: '#9B59B6' },
+            dove: { class: 'fa-solid fa-dove', color: '#ECF0F1' },
+            frog: { class: 'fa-solid fa-frog', color: '#27AE60' },
+            hippo: { class: 'fa-solid fa-hippo', color: '#7F8C8D' },
+            otter: { class: 'fa-solid fa-otter', color: '#795548' },
+            shrimp: { class: 'fa-solid fa-shrimp', color: '#E74C3C' },
+            spider: { class: 'fa-solid fa-spider', color: '#34495E' },
+            llama: { class: 'fa-solid fa-horse', color: '#FFFFFF' },
+            kiwi: { class: 'fa-solid fa-kiwi-bird', color: '#000080' },
+            cow: { class: 'fa-solid fa-cow', color: '#000000' },
+            worm: { class: 'fa-solid fa-worm', color: '#FFC0CB' }
+        };
+
+        let selectedAnimal = 'dog';
+        let selectedAnimation = 'spin';
+        let animalCount = 0;
+
+        // Animal selection
+        document.querySelectorAll('.animal-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedAnimal = this.dataset.animal;
+            });
+        });
+
+        // Animation selection
+        document.querySelectorAll('.anim-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.anim-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedAnimation = this.dataset.anim;
+            });
+        });
+
+        // Add animal on playground click
+        document.getElementById('playground').addEventListener('click', function(e) {
+            // Only add animals if we didn't click on an existing animal
+            if (!e.target.classList.contains('animal')) {
+                const animal = document.createElement('div');
+                animal.className = `animal ${selectedAnimation}`;
+                
+                // Create Font Awesome icon
+                const icon = document.createElement('i');
+                icon.className = animalIcons[selectedAnimal].class;
+                icon.style.color = animalIcons[selectedAnimal].color;
+                animal.appendChild(icon);
+                
+                // Position at click location
+                const rect = this.getBoundingClientRect();
+                const animalSize = window.innerWidth <= 768 ? 50 : 60;
+                const x = e.clientX - rect.left - animalSize/2;
+                const y = e.clientY - rect.top - animalSize/2;
+                
+                // Make sure animal stays within bounds
+                const maxX = rect.width - animalSize;
+                const maxY = rect.height - animalSize;
+                const finalX = Math.min(Math.max(0, x), maxX);
+                const finalY = Math.min(Math.max(0, y), maxY);
+                
+                animal.style.left = finalX + 'px';
+                animal.style.top = finalY + 'px';
+                
+                // Special handling for DVD bounce animation
+                if (selectedAnimation === 'dvd') {
+                    setupDVDBounce(animal, this);
+                }
+                
+                // Add remove on click functionality
+                animal.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.style.transition = 'all 0.3s';
+                    this.style.transform = 'scale(0) rotate(360deg)';
+                    this.style.opacity = '0';
+                    setTimeout(() => {
+                        this.remove();
+                        updateCount();
+                    }, 300);
+                });
+                
+                // Add some randomness to animation delay
+                animal.style.animationDelay = Math.random() * 2 + 's';
+                
+                this.appendChild(animal);
+                updateCount();
+            }
+        });
+
+        // Clear all animals
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            const animals = document.querySelectorAll('.animal');
+            animals.forEach((animal, index) => {
+                setTimeout(() => {
+                    animal.style.transition = 'all 0.3s';
+                    animal.style.transform = 'scale(0) rotate(720deg)';
+                    animal.style.opacity = '0';
+                    setTimeout(() => animal.remove(), 300);
+                }, index * 50);
+            });
+            setTimeout(updateCount, animals.length * 50 + 300);
+        });
+
+        // Chaos Mode - add random animals everywhere!
+        document.getElementById('chaosBtn').addEventListener('click', function() {
+            const playground = document.getElementById('playground');
+            const rect = playground.getBoundingClientRect();
+            const animalTypes = Object.keys(animalIcons);
+            const animations = ['spin', 'bounce', 'zoom', 'shake', 'float', 'disco', 'orbit', 'wobble', 'dvd'];
+            
+            // Clear existing animals first
+            document.querySelectorAll('.animal').forEach(a => a.remove());
+            
+            // Add random animals (less on mobile)
+            const maxAnimals = window.innerWidth <= 768 ? 50 : 150;
+            const minAnimals = window.innerWidth <= 768 ? 20 : 100;
+            const numAnimals = Math.floor(Math.random() * (maxAnimals - minAnimals)) + minAnimals;
+            
+            for (let i = 0; i < numAnimals; i++) {
+                setTimeout(() => {
+                    const randomAnimal = animalTypes[Math.floor(Math.random() * animalTypes.length)];
+                    const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+                    
+                    const animal = document.createElement('div');
+                    animal.className = `animal ${randomAnimation}`;
+                    
+                    const icon = document.createElement('i');
+                    icon.className = animalIcons[randomAnimal].class;
+                    icon.style.color = animalIcons[randomAnimal].color;
+                    animal.appendChild(icon);
+                    
+                    // Random position
+                    const animalSize = window.innerWidth <= 768 ? 50 : 60;
+                    const x = Math.random() * (rect.width - animalSize);
+                    const y = Math.random() * (rect.height - animalSize);
+                    
+                    animal.style.left = x + 'px';
+                    animal.style.top = y + 'px';
+                    
+                    // Special handling for DVD bounce
+                    if (randomAnimation === 'dvd') {
+                        setupDVDBounce(animal, playground);
+                    } else {
+                        animal.style.animationDelay = Math.random() * 3 + 's';
+                    }
+                    
+                    // Add remove on click
+                    animal.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        this.style.transition = 'all 0.3s';
+                        this.style.transform = 'scale(0) rotate(360deg)';
+                        this.style.opacity = '0';
+                        setTimeout(() => {
+                            this.remove();
+                            updateCount();
+                        }, 300);
+                    });
+                    
+                    playground.appendChild(animal);
+                    updateCount();
+                }, i * 20); // Stagger the spawning for a cool effect
+            }
+        });
+
+        // Update animal count
+        function updateCount() {
+            animalCount = document.querySelectorAll('.animal').length;
+            document.getElementById('count').textContent = animalCount;
+        }
+        
+        // DVD Bounce Animation Setup
+        function setupDVDBounce(animal, playground) {
+            const animalSize = window.innerWidth <= 768 ? 50 : 60;
+            
+            // Make sure we're starting with clean state
+            animal.style.animation = 'none';
+            animal.style.transition = 'none';
+            
+            // Initial position and velocity
+            let x = parseFloat(animal.style.left) || 0;
+            let y = parseFloat(animal.style.top) || 0;
+            let vx = (Math.random() > 0.5 ? 1 : -1) * 2; // Random initial direction
+            let vy = (Math.random() > 0.5 ? 1 : -1) * 1.5;
+            
+            console.log('DVD Bounce setup:', { x, y, vx, vy }); // Debug log
+            
+            // Animation function
+            function animate() {
+                if (!document.body.contains(animal)) {
+                    console.log('Animal removed, stopping animation');
+                    return;
+                }
+                
+                // Get current playground dimensions
+                const playgroundWidth = playground.offsetWidth;
+                const playgroundHeight = playground.offsetHeight;
+                
+                // Update position
+                x += vx;
+                y += vy;
+                
+                // Check boundaries and bounce
+                if (x <= 0 || x >= playgroundWidth - animalSize) {
+                    vx = -vx;
+                    x = Math.max(0, Math.min(x, playgroundWidth - animalSize));
+                }
+                if (y <= 0 || y >= playgroundHeight - animalSize) {
+                    vy = -vy;
+                    y = Math.max(0, Math.min(y, playgroundHeight - animalSize));
+                }
+                
+                // Apply position
+                animal.style.left = x + 'px';
+                animal.style.top = y + 'px';
+                
+                // Continue animation
+                animal.animationFrameId = requestAnimationFrame(animate);
+            }
+            
+            // Start animation
+            animal.animationFrameId = requestAnimationFrame(animate);
+            console.log('Animation started with frame ID:', animal.animationFrameId);
+            
+            // Clean up on removal
+            const originalRemove = animal.remove;
+            animal.remove = function() {
+                if (animal.animationFrameId) {
+                    cancelAnimationFrame(animal.animationFrameId);
+                }
+                originalRemove.call(this);
+            };
+        }
+
+        // Add some initial animals for fun
+        setTimeout(() => {
+            const playground = document.getElementById('playground');
+            const rect = playground.getBoundingClientRect();
+            
+            const initialAnimals = [
+                { type: 'dog', anim: 'spin', x: 100, y: 100 },
+                { type: 'frog', anim: 'bounce', x: 300, y: 200 },
+                { type: 'dragon', anim: 'float', x: 500, y: 150 }
+            ];
+            
+            initialAnimals.forEach((data, index) => {
+                setTimeout(() => {
+                    const animal = document.createElement('div');
+                    animal.className = `animal ${data.anim}`;
+                    
+                    const icon = document.createElement('i');
+                    icon.className = animalIcons[data.type].class;
+                    icon.style.color = animalIcons[data.type].color;
+                    animal.appendChild(icon);
+                    
+                    animal.style.left = data.x + 'px';
+                    animal.style.top = data.y + 'px';
+                    
+                    // Special handling for DVD bounce
+                    if (data.anim === 'dvd') {
+                        setupDVDBounce(animal, playground);
+                    } else {
+                        animal.style.animationDelay = Math.random() * 2 + 's';
+                    }
+                    
+                    animal.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        this.style.transition = 'all 0.3s';
+                        this.style.transform = 'scale(0) rotate(360deg)';
+                        this.style.opacity = '0';
+                        setTimeout(() => {
+                            this.remove();
+                            updateCount();
+                        }, 300);
+                    });
+                    
+                    playground.appendChild(animal);
+                    updateCount();
+                }, index * 200);
+            });
+        }, 500);
+    </script>
+</body>
+</html>
